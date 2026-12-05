@@ -1,0 +1,13 @@
+data: {"id":"chatcmpl-toolcall","object":"chat.completion.chunk","created":1719286190,"model":"qwen4-max","choices":[{"index":0,"delta":{"role":"assistant","content":"Let me check"},"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-toolcall","object":"chat.completion.chunk","created":1719286190,"model":"qwen4-max","choices":[{"index":0,"delta":{"content":" the weather."},"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-toolcall","object":"chat.completion.chunk","created":1719286190,"model":"qwen4-max","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_9f2c","type":"function","function":{"name":"get_weather","arguments":"{\"location\": \"San Fran"}}]},"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-toolcall","object":"chat.completion.chunk","created":1719286190,"model":"qwen4-max","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"cisco, CA\"}"}}]},"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-toolcall","object":"chat.completion.chunk","created":1719286190,"model":"qwen4-max","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}],"usage":null}
+
+data: {"id":"chatcmpl-toolcall","object":"chat.completion.chunk","created":1719286190,"model":"qwen4-max","choices":[],"usage":{"prompt_tokens":58,"completion_tokens":24,"total_tokens":82}}
+
+data: [DONE]

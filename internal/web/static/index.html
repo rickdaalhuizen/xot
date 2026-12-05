@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>xot</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cstyle%3Erect%7Bfill:oklch(24%25 0.012 85)%7D@media(prefers-color-scheme:dark)%7Brect%7Bfill:oklch(93%25 0.008 85)%7D%7Drect+rect%7Bfill:oklch(80%25 0.15 85)%7D%3C/style%3E%3Crect x='3' y='3' width='8.5' height='8.5' rx='1.2'/%3E%3Crect x='12.5' y='12.5' width='8.5' height='8.5' rx='1.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav id="nav" hidden>
+  <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8.5" height="8.5" rx="1.2"/><rect class="light" x="12.5" y="12.5" width="8.5" height="8.5" rx="1.2"/></svg><span class="label">xot</span></span>
+  <a href="#chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10h-9l-5 4z"/></svg><span class="label">Chat</span></a>
+  <a href="#schedules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span class="label">Schedules</span></a>
+  <a href="#memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span class="label">Memory</span></a>
+  <a href="#status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg><span class="label">Status</span></a>
+  <a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg><span class="label">Settings</span></a>
+  <button id="nav-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="label">Collapse</span></button>
+</nav>
+<output id="notice"></output>
+
+<main>
+<form id="login" hidden>
+  <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8.5" height="8.5" rx="1.2"/><rect class="light" x="12.5" y="12.5" width="8.5" height="8.5" rx="1.2"/></svg>xot</span>
+  <h1>Log in</h1>
+  <p>xot printed a login token in the terminal on its first start.</p>
+  <label>Login token <input name="token" type="password" required autocomplete="off"></label>
+  <button class="primary">Log in</button>
+</form>
+
+<section id="chat" hidden>
+  <button type="button" id="clear-chat" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="sr">Clear chat</span></button>
+  <div id="thread" role="log"></div>
+  <div class="empty">
+    <h1>xot is running</h1>
+    <p>Send a message to start a task.</p>
+  </div>
+  <form id="compose">
+    <button type="button" id="to-latest" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg><span class="sr">Back to latest</span></button>
+    <div class="composer">
+      <label class="sr" for="message">Message</label>
+      <textarea id="message" name="body" rows="1" required placeholder="Message xot"></textarea>
+      <button class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span class="sr">Send</span></button>
+    </div>
+  </form>
+</section>
+
+<section id="schedules" hidden>
+  <h1>Schedules</h1>
+  <p id="schedules-empty" hidden>No schedules. Ask xot in chat, for example "every weekday at 8, send me a Telegram digest of unread mail". Each send asks for your approval.</p>
+  <ul id="schedule-list"></ul>
+</section>
+
+<section id="memory" hidden>
+  <h1>Memory</h1>
+  <form id="memory-form">
+    <label>Path <input name="path" required autocomplete="off" value="/memories/" pattern="/memories/.+" maxlength="200"></label>
+    <label>Note <textarea name="body" rows="3" maxlength="16384"></textarea></label>
+    <button class="primary">Save note</button>
+  </form>
+  <label for="memory-search">Search notes</label>
+  <input id="memory-search" type="search" autocomplete="off">
+  <p id="memory-empty" hidden></p>
+  <div id="memory-list"></div>
+</section>
+
+<section id="status" hidden>
+  <h1>Status</h1>
+  <p id="status-error" class="failed" hidden></p>
+  <dl id="figures"></dl>
+  <pre id="report"></pre>
+</section>
+
+<section id="settings" hidden>
+  <h1>Settings</h1>
+  <nav id="settings-nav" aria-label="Settings groups">
+    <a href="#settings/model">Model</a>
+    <a href="#settings/limits">Limits</a>
+    <a href="#settings/telegram">Telegram</a>
+    <a href="#settings/outlook">Outlook</a>
+    <a href="#settings/gmail">Gmail</a>
+  </nav>
+
+  <div class="pane" id="pane-model" hidden>
+    <form>
+      <h2>OpenAI-compatible</h2>
+      <label>Base URL <input name="openai_base_url" type="url" required autocomplete="off"></label>
+      <label>Model <input name="openai_model" required autocomplete="off"></label>
+      <label>API key <input name="openai_key" type="password" autocomplete="off" placeholder="Empty keeps the saved key"></label>
+      <h2>Price of an unlisted model</h2>
+      <p>Used only when xot has no built-in price for the model. USD per million tokens.</p>
+      <label>Input <input name="custom_input_usd_per_m" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Output <input name="custom_output_usd_per_m" type="number" min="0" step="any" inputmode="decimal"></label>
+      <button class="primary">Save model</button>
+    </form>
+  </div>
+
+  <div class="pane" id="pane-limits" hidden>
+    <form>
+      <h2>Limits</h2>
+      <label>Cap per task, USD <input name="task_cap_usd" type="number" min="0" step="any" inputmode="decimal" required></label>
+      <label>Limit per month, USD <input name="monthly_limit_usd" type="number" min="0" step="any" inputmode="decimal" required></label>
+      <button class="primary">Save limits</button>
+    </form>
+  </div>
+
+  <div class="pane" id="pane-telegram" hidden>
+    <form>
+      <h2>Telegram</h2>
+      <label>Bot token <input name="telegram_key" type="password" autocomplete="off" placeholder="Empty keeps the saved token"></label>
+      <label>Allowed chat ID <input name="telegram_chat_id" inputmode="numeric" autocomplete="off"></label>
+      <button class="primary">Save Telegram</button>
+    </form>
+  </div>
+
+  <div class="pane" id="pane-outlook" hidden>
+    <form>
+      <h2>Outlook</h2>
+      <label>Client ID <input name="outlook_client_id" autocomplete="off"></label>
+      <button class="primary">Save Outlook</button>
+    </form>
+    <form id="outlook-connect">
+      <h2>Outlook sign-in</h2>
+      <p>Opens Microsoft's sign-in. Connect again after changing the client ID.</p>
+      <button>Connect Outlook</button>
+      <p id="outlook-status" role="status"></p>
+    </form>
+  </div>
+
+  <div class="pane" id="pane-gmail" hidden>
+    <form>
+      <h2>Gmail</h2>
+      <p>Turn on 2-step verification, then create an app password in your Google account.</p>
+      <label>Address <input name="gmail_address" type="email" autocomplete="off"></label>
+      <label>App password <input name="gmail_key" type="password" autocomplete="off" placeholder="Empty keeps the saved password"></label>
+      <button class="primary">Save Gmail</button>
+    </form>
+  </div>
+</section>
+</main>
+</body>
+</html>

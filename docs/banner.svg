@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-labelledby="t d">
+<title id="t">xot</title>
+<desc id="d">xot is self-hosted and runs AI tasks on a schedule on cheap hardware. It asks before every side effect.</desc>
+<style>
+.ground{fill:#f6f3ee}.surface{fill:#ebe7df}.ink{fill:#2b2822}.amber{fill:#e8a817}.onamber{fill:#2b2822}
+.text{fill:#2b2822}.muted{fill:#665f54}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){
+.ground{fill:#1a1815}.surface{fill:#26231f}.ink{fill:#ece8e1}.text{fill:#ece8e1}.muted{fill:#a39d92}
+}
+</style>
+<rect class="ground" width="1280" height="360"/>
+
+<g transform="translate(80 84)">
+<rect class="ink" x="0" y="0" width="34" height="34" rx="5"/>
+<rect class="amber" x="40" y="40" width="34" height="34" rx="5"/>
+</g>
+<text class="text" x="176" y="150" font-size="72" font-weight="700" letter-spacing="-2">xot</text>
+<text class="text" x="80" y="224" font-size="30" font-weight="600">Self-hosted AI tasks on cheap hardware.</text>
+<text class="muted" x="80" y="264" font-size="18">It digests your mail, watches pages and nudges you, on a schedule.</text>
+<text class="muted mono" x="80" y="312" font-size="17">1 Go binary  ·  1 SQLite file  ·  150 MB RAM target</text>
+
+<g transform="translate(700 52)">
+<rect class="surface" width="500" height="256" rx="8"/>
+<text class="muted mono" x="28" y="44" font-size="14">every weekday at 8</text>
+<text class="text" x="28" y="76" font-size="20">Send me a Telegram digest of unread mail.</text>
+<rect class="muted" x="28" y="104" width="444" height="1" opacity=".3"/>
+<text class="muted mono" x="28" y="140" font-size="14">approval needed</text>
+<text class="text mono" x="28" y="170" font-size="18" font-weight="600">telegram_send</text>
+<text class="muted mono" x="28" y="198" font-size="14">{ "text": "3 unread, 1 from Anna" }</text>
+<rect class="amber" x="28" y="214" width="112" height="28" rx="5"/>
+<text class="onamber" x="84" y="233" font-size="15" font-weight="600" text-anchor="middle">Approve</text>
+</g>
+</svg>

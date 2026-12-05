@@ -1,0 +1,98 @@
+{
+  "claude-fable-5": {
+    "cache_read": 1000000,
+    "cache_write": 12500000,
+    "input": 10000000,
+    "output": 50000000
+  },
+  "claude-fable-5-1": {
+    "cache_read": 250000,
+    "cache_write": 12500000,
+    "input": 10000000,
+    "output": 50000000
+  },
+  "claude-fable-5-2": {
+    "cache_read": 200000,
+    "cache_write": 10000000,
+    "input": 8000000,
+    "output": 40000000
+  },
+  "claude-haiku-5-5": {
+    "cache_read": 10000,
+    "cache_write": 125000,
+    "input": 100000,
+    "output": 500000
+  },
+  "claude-opus-5": {
+    "cache_read": 500000,
+    "cache_write": 6250000,
+    "input": 5000000,
+    "output": 25000000
+  },
+  "claude-opus-5-5": {
+    "cache_read": 200000,
+    "cache_write": 5000000,
+    "input": 4000000,
+    "output": 20000000
+  },
+  "claude-sonnet-5": {
+    "cache_read": 200000,
+    "cache_write": 2500000,
+    "input": 2000000,
+    "output": 10000000
+  },
+  "claude-sonnet-5-5": {
+    "cache_read": 100000,
+    "cache_write": 2500000,
+    "input": 2000000,
+    "output": 10000000
+  },
+  "qwen-coder": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 300000,
+    "output": 1500000
+  },
+  "qwen-max": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 1600000,
+    "output": 6400000
+  },
+  "qwen-plus": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 400000,
+    "output": 1200000
+  },
+  "qwen-turbo": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 50000,
+    "output": 200000
+  },
+  "qwen3-coder-plus": {
+    "cache_read": 600000,
+    "cache_write": 0,
+    "input": 6000000,
+    "output": 60000000
+  },
+  "qwen3-max": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 3000000,
+    "output": 15000000
+  },
+  "qwen3.5-plus": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "input": 500000,
+    "output": 3000000
+  },
+  "qwen3.8-flash": {
+    "cache_read": 16000,
+    "cache_write": 200000,
+    "input": 150000,
+    "output": 470000
+  }
+}

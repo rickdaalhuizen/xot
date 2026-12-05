@@ -1,0 +1,16 @@
+id: 1
+event: state
+data: {"state":"running"}
+
+id: 2
+event: text_delta
+data: {"text":"我是"}
+
+id: 3
+event: text_delta
+data: {"text":"来自阿里云的大规模语言模型，我叫千问。"}
+
+id: 4
+event: state
+data: {"state":"succeeded"}
+
